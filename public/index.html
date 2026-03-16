@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker | Minimal</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="plain-white">
+    <div id="setup-screen" class="screen">
+        <div class="setup-card">
+            <h1>Welcome</h1>
+            <p>Setup your account to begin tracking.</p>
+            <form id="setup-form">
+                <div class="form-group">
+                    <label for="setup-income">Monthly Income</label>
+                    <input type="number" id="setup-income" placeholder="0.00" required>
+                </div>
+                <div class="form-group">
+                    <label for="setup-currency">Preferred Currency</label>
+                    <select id="setup-currency" required>
+                        <option value="USD">USD ($)</option>
+                        <option value="EUR">EUR (€)</option>
+                        <option value="GBP">GBP (£)</option>
+                        <option value="INR">INR (₹)</option>
+                        <option value="JPY">JPY (¥)</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary">Start Tracking</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="main-screen" class="screen" style="display: none;">
+        <header class="main-header">
+            <div class="brand">
+                <h1>Expense Tracker</h1>
+            </div>
+            <div class="user-stats">
+                <div class="stat-item">
+                    <span class="label">Balance</span>
+                    <span id="display-balance" class="value">0.00</span>
+                </div>
+                <div class="stat-item">
+                    <span class="label">Income</span>
+                    <span id="display-income" class="value">0.00</span>
+                </div>
+                <button id="settings-btn" class="icon-btn">⚙️</button>
+            </div>
+        </header>
+
+        <main class="dashboard-grid">
+            <section class="allocation-section">
+                <div class="section-header">
+                    <h2>Allocations</h2>
+                    <button id="add-allocation-btn" class="btn-text">+ Add</button>
+                </div>
+                <div id="allocation-list" class="allocation-grid">
+                    <!-- Allocations go here -->
+                </div>
+            </section>
+
+            <section class="expenses-section">
+                <div class="section-header">
+                    <h2>Expenses</h2>
+                    <button id="add-expense-btn" class="btn-primary-sm">Add Expense</button>
+                </div>
+                <div id="expense-list" class="expense-list">
+                    <!-- Expenses go here -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div id="expense-modal" class="modal">
+        <div class="modal-content">
+            <h3 id="modal-title">Add Expense</h3>
+            <form id="expense-form">
+                <input type="hidden" id="expense-id">
+                <div class="form-group">
+                    <label>Description</label>
+                    <input type="text" id="expense-desc" required>
+                </div>
+                <div class="form-group">
+                    <label>Amount</label>
+                    <input type="number" step="0.01" id="expense-amount" required>
+                </div>
+                <div class="form-group">
+                    <label>Category</label>
+                    <select id="expense-category" required>
+                        <!-- Categories will be populated based on allocations -->
+                    </select>
+                </div>
+                <div class="modal-actions">
+                    <button type="submit" class="btn btn-primary">Save</button>
+                    <button type="button" class="btn btn-secondary close-modal">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="allocation-modal" class="modal">
+        <div class="modal-content">
+            <h3>Add Allocation</h3>
+            <form id="allocation-form">
+                <div class="form-group">
+                    <label>Category Name</label>
+                    <input type="text" id="alloc-name" placeholder="e.g. Food" required>
+                </div>
+                <div class="form-group">
+                    <label>Budget Amount</label>
+                    <input type="number" step="0.01" id="alloc-amount" required>
+                </div>
+                <div class="modal-actions">
+                    <button type="submit" class="btn btn-primary">Add</button>
+                    <button type="button" class="btn btn-secondary close-modal">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
